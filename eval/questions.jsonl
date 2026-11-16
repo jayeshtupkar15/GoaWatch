@@ -1,0 +1,60 @@
+{"id": 1, "question": "How far inland from the High Tide Line does the Coastal Regulation Zone extend along the sea front?", "answers": ["Notification|1(i)"]}
+{"id": 2, "question": "How is the High Tide Line defined and who demarcates it?", "answers": ["Notification|1(i)(a)", "Annexure-IV|1"]}
+{"id": 3, "question": "What CRZ limit applies along creeks and other tidal influenced water bodies connected to the sea?", "answers": ["Notification|1(ii)"]}
+{"id": 4, "question": "Until the new CZMP is approved, what CRZ distance continues to apply along creeks?", "answers": ["Notification|1(ii)"]}
+{"id": 5, "question": "What is the intertidal zone?", "answers": ["Notification|1(iii)", "Notification|2.1.2"]}
+{"id": 6, "question": "Which ecologically sensitive areas make up CRZ-IA?", "answers": ["Notification|2.1.1(a)"]}
+{"id": 7, "question": "Is a buffer zone required around mangroves larger than 1000 square metres?", "answers": ["Notification|2.1.1(a)(i)", "Annexure-I|1.1(ii)(a)", "Annexure-IV|5(ii)"]}
+{"id": 8, "question": "Are sand dunes classified as CRZ-IA?", "answers": ["Notification|2.1.1(a)(iii)"]}
+{"id": 9, "question": "Which area constitutes CRZ-IB?", "answers": ["Notification|2.1.2"]}
+{"id": 10, "question": "What kind of land is classified as CRZ-II?", "answers": ["Notification|2.2"]}
+{"id": 11, "question": "What population density makes a CRZ-III area CRZ-III A?", "answers": ["Notification|2.3.1"]}
+{"id": 12, "question": "How wide is the No Development Zone in CRZ-III A areas?", "answers": ["Notification|2.3.1"]}
+{"id": 13, "question": "What is the No Development Zone in CRZ-III B areas?", "answers": ["Notification|2.3.2"]}
+{"id": 14, "question": "What No Development Zone applies along tidal influenced water bodies in CRZ-III?", "answers": ["Notification|2.3.3"]}
+{"id": 15, "question": "Does the No Development Zone apply inside notified port limits?", "answers": ["Notification|2.3.3"]}
+{"id": 16, "question": "What does CRZ-IV A cover?", "answers": ["Notification|2.4.1"]}
+{"id": 17, "question": "Which coastal areas are treated as Critically Vulnerable Coastal Areas?", "answers": ["Notification|3.1", "Notification|10.1(i)"]}
+{"id": 18, "question": "Is setting up a new industry prohibited within the CRZ?", "answers": ["Notification|4(i)"]}
+{"id": 19, "question": "Is mining of sand and rocks allowed in the CRZ?", "answers": ["Notification|4(viii)", "Annexure-I|1.9(iii)(a)"]}
+{"id": 20, "question": "Is drawing groundwater prohibited in the CRZ?", "answers": ["Notification|4(xi)", "Notification|5.3(iv)"]}
+{"id": 21, "question": "Can construction debris be dumped for landfilling in the coastal zone?", "answers": ["Notification|4(vi)"]}
+{"id": 22, "question": "Which eco-tourism activities are permitted in CRZ-IA areas?", "answers": ["Notification|5.1.1(i)"]}
+{"id": 23, "question": "Can roads be built through mangroves and what compensatory plantation is required?", "answers": ["Notification|5.1.1(iii)"]}
+{"id": 24, "question": "Are seasonal beach shacks allowed during non-monsoon months?", "answers": ["Notification|5.1.2(xx)"]}
+{"id": 25, "question": "Where can residential buildings, schools and hospitals be constructed in CRZ-II?", "answers": ["Notification|5.2(ii)"]}
+{"id": 26, "question": "Is reconstruction of authorised buildings allowed in CRZ-II?", "answers": ["Notification|5.2(iv)"]}
+{"id": 27, "question": "What minimum distance from the HTL must temporary tourism facilities on beaches keep in CRZ-II?", "answers": ["Notification|5.2(vi)"]}
+{"id": 28, "question": "Is new construction permitted inside the No Development Zone of CRZ-III?", "answers": ["Notification|5.3(ii)(a)"]}
+{"id": 29, "question": "Can traditional fisherfolk build or reconstruct dwelling units within the NDZ?", "answers": ["Notification|5.3(ii)(a)"]}
+{"id": 30, "question": "Are agriculture, gardens and playfields allowed in the No Development Zone?", "answers": ["Notification|5.3(ii)(b)"]}
+{"id": 31, "question": "Can schools, dispensaries and roads for local inhabitants be built in the NDZ?", "answers": ["Notification|5.3(ii)(c)"]}
+{"id": 32, "question": "Where a highway passes through the NDZ, can hotels be built on the landward side of the road?", "answers": ["Notification|5.3(ii)(f)"]}
+{"id": 33, "question": "Are temporary shacks allowed in the NDZ of CRZ-III, and how far from the HTL must they be?", "answers": ["Notification|5.3(ii)(g)"]}
+{"id": 34, "question": "Can beach resorts and hotels be developed beyond the NDZ in CRZ-III?", "answers": ["Notification|5.3(iii)(a)"]}
+{"id": 35, "question": "What is the maximum height and number of floors for dwelling units beyond the NDZ in CRZ-III?", "answers": ["Notification|5.3(iii)(b)"]}
+{"id": 36, "question": "Can fishermen run home stays in their houses in CRZ-III?", "answers": ["Notification|5.3(iii)(c)"]}
+{"id": 37, "question": "Is groundwater extraction allowed within 200 metres of the HTL?", "answers": ["Notification|5.3(iv)", "Annexure-III|2(x)"]}
+{"id": 38, "question": "How often can a Coastal Zone Management Plan be revised?", "answers": ["Notification|6(vi)"]}
+{"id": 39, "question": "At what map scale must the draft CZMP be prepared?", "answers": ["Notification|6(iii)", "Annexure-IV|3(i)"]}
+{"id": 40, "question": "Do permitted project activities need CRZ clearance before they start?", "answers": ["Notification|7(i)"]}
+{"id": 41, "question": "Who considers CRZ clearance for projects located purely in CRZ-II and CRZ-III?", "answers": ["Notification|7(iii)"]}
+{"id": 42, "question": "Who approves self-dwelling units up to 300 square metres of built-up area?", "answers": ["Notification|7(vi)"]}
+{"id": 43, "question": "For how many years is a CRZ clearance valid?", "answers": ["Notification|8(v)"]}
+{"id": 44, "question": "How often must project proponents submit compliance reports after CRZ clearance?", "answers": ["Notification|8(vi)(a)"]}
+{"id": 45, "question": "Within how many days must the Coastal Zone Management Authority make its recommendations on an application?", "answers": ["Notification|8(ii)", "Notification|8(ii)(c)"]}
+{"id": 46, "question": "What must a Coastal Zone Management Authority post on its website, including violations and action taken?", "answers": ["Notification|8(vii)"]}
+{"id": 47, "question": "Who is primarily responsible for enforcing and monitoring the CRZ notification?", "answers": ["Notification|9(iii)"]}
+{"id": 48, "question": "Can unapproved dwelling units of traditional coastal communities be regularised?", "answers": ["Notification|9(iv)"]}
+{"id": 49, "question": "What CRZ width applies to backwater islands and islands along the mainland coast?", "answers": ["Notification|10.2(ii)"]}
+{"id": 50, "question": "Who may remove sand bars from intertidal areas and how?", "answers": ["Notification|10.4"]}
+{"id": 51, "question": "What is the maximum Floor Space Index for beach resorts in CRZ-III?", "answers": ["Annexure-III|2(vii)"]}
+{"id": 52, "question": "What gap must be left between two hotels or beach resorts for public access to the beach?", "answers": ["Annexure-III|2(xiv)"]}
+{"id": 53, "question": "Is flattening of sand dunes allowed when building beach resorts?", "answers": ["Annexure-III|1(iii)", "Annexure-III|2(ii)"]}
+{"id": 54, "question": "Can beach resorts or hotels be built in ecologically sensitive areas such as mangroves or coral reefs?", "answers": ["Annexure-III|2(xv)"]}
+{"id": 55, "question": "What maximum height is allowed for hotel construction in CRZ-III?", "answers": ["Annexure-III|2(ix)"]}
+{"id": 56, "question": "What is the hazard line and how is it used?", "answers": ["Annexure-IV|2"]}
+{"id": 57, "question": "Which regulatory lines from the HTL must be marked on Coastal Zone Management maps?", "answers": ["Annexure-IV|3(iii)"]}
+{"id": 58, "question": "Do mangroves on private land need a buffer zone?", "answers": ["Annexure-I|1.1(ii)(b)"]}
+{"id": 59, "question": "Are any activities allowed in and around turtle nesting grounds?", "answers": ["Annexure-I|1.5(ii)"]}
+{"id": 60, "question": "Is mining of beach sand prohibited?", "answers": ["Annexure-I|1.9(iii)(a)", "Notification|4(viii)"]}

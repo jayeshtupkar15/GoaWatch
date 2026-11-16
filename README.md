@@ -1,0 +1,120 @@
+# GoaWatch
+
+An agentic AI system that flags **potential** coastal and land-use changes in Goa from free satellite images, checks them against protected zones, and drafts complaints for a human to review.
+
+> **Golden rule:** GoaWatch never says "illegal". It says "potential change for review". A human always decides.
+
+## The problem
+
+In March 2025 the Bombay High Court at Goa ordered satellite geo-mapping to curb illegal construction. Goa's coast is covered by Coastal Regulation Zone (CRZ) rules, including a No Development Zone (NDZ) inland of the High Tide Line (HTL). Construction in these zones, and on paddy fields, is hard to spot on the ground and slow to report.
+
+## Who it helps
+
+- Citizens and civic groups who report violations to the HC flying squads
+- The Goa Coastal Zone Management Authority (GCZMA) and local bodies who review reports
+- Researchers tracking coastal change over time
+
+## What it does
+
+1. **See:** downloads Sentinel-2 images of the same place from different years (2019–2026).
+2. **Detect:** a Siamese U-Net marks spots where open land, paddy or sand became built-up.
+3. **Check:** Supabase PostGIS tests whether each spot is inside an NDZ or near the HTL; an AI agent finds and cites the applicable rule.
+4. **Draft:** the agent writes a 30-word WhatsApp complaint and a formal letter. Nothing goes out until a human approves.
+
+**Pilot area:** Calangute–Candolim–Arpora coastal belt.
+
+## Architecture
+
+| Part | Tools |
+|---|---|
+| Satellite data + model | Google Earth Engine, Colab, PyTorch |
+| Database + storage | Supabase: Postgres, PostGIS, pgvector, Storage |
+| Legal RAG | `rag/` → `rule_chunks` + `match_rules()` |
+| Agents | LangGraph: triage → evidence → legal → draft → human approval |
+| API + app | FastAPI, Streamlit + folium, Docker |
+| Tracing | Langfuse |
+
+## Repository layout
+
+```
+notebooks/   Colab notebooks (Earth Engine, tiles, training, inference)
+cv/          model code shared by notebooks and pipeline
+supabase/    schema.sql
+rag/         ingest.py, retrieve.py
+agents/      tools.py, graph.py, prompts/
+api/         FastAPI app
+app/         Streamlit map + approval UI
+eval/        run_eval.py and test sets
+docs/        source documents, model card, data card, pilot report
+```
+
+## Setup
+
+```bash
+git clone https://github.com/jayeshtupkar15/GoaWatch.git
+cd GoaWatch
+python -m venv .venv
+.venv\Scripts\activate        # Windows  (source .venv/bin/activate on Mac/Linux)
+pip install -r requirements.txt
+cp .env.example .env          # then fill in your keys
+```
+
+Run `supabase/schema.sql` once in the Supabase SQL Editor, then the legal search setup:
+
+```bash
+python -m rag.setup_db          # adds RAG columns, indexes, match_rules / match_rules_hybrid
+python -m rag.ingest            # CRZ Notification 2019 PDF -> clause chunks -> embeddings -> Supabase
+python -m rag.retrieve "Is new construction allowed in the No Development Zone of CRZ-III?"
+python eval/run_rag_eval.py     # retrieval evaluation
+```
+
+## Results
+
+### Change detection (Phase 2)
+
+Siamese U-Net on Sentinel-2 (10 m), trained on the North Goa coast, tested on Baga/Arpora
+(a separate strip, so neighbouring tiles cannot leak). Labels are weak (Google Open Buildings Temporal).
+
+| Test (Baga/Arpora) | Precision | Recall | F1 | IoU |
+|---|---|---|---|---|
+| NDBI-difference baseline (pixel) | 0.025 | 0.197 | 0.045 | 0.023 |
+| Siamese U-Net, best-F1 threshold (pixel) | 0.208 | 0.410 | 0.276 | 0.160 |
+| Siamese U-Net, strict threshold (spot level, ≥ 200 m²) | 0.366 | 0.158 | — | — |
+
+Pilot run 2023 → 2026: 105 potential-change spots (8.4 ha); 9 within 500 m of the HTL, 3 inside the
+200 m No Development Zone, 5 on paddy/farmland.
+
+### Legal rule search (Phase 3)
+
+Source: CRZ Notification 2019 with amendments up to 24.11.2022. Retrieval is scored as
+**recall@5**: does the correct clause appear in the top 5 results?
+
+| Setup | Dev set (60 q) recall@5 | Held-out (15 q) recall@5 | Speed (laptop CPU) |
+|---|---|---|---|
+| Fixed 1,000-char chunks, vector | 0.850 | — | 0.5 s |
+| Clause chunks, vector | 0.950 | 0.733 | 0.5 s |
+| **Clause chunks, vector + MiniLM rerank (default)** | **1.000** | **0.800** | 1.5 s |
+
+- **Clause-based chunking beats fixed-size chunking** (0.95 vs 0.85 on the same questions and scoring).
+- The dev questions were written while building the system and echo the law's wording, so **0.80 on the
+  held-out, citizen-phrased questions is the honest number.** Misses happen when a question has no legal
+  terms ("a villa 100 m from the shore") — the agents therefore search using the zone type from PostGIS
+  ("construction in the No Development Zone of CRZ-III"), not raw complaint text.
+- Every result carries its document, clause number and PDF page, e.g. *CRZ Notification 2019, 5.3(ii)(a) (PDF p.15)*.
+
+## Limitations and ethics
+
+- Sentinel-2 pixels are 10 m, so small extensions and extra floors are missed.
+- The HTL is **approximate** (OpenStreetMap coastline, checked against the Sentinel-2 waterline;
+  median gap 8 m). It is not the official NCSCM line.
+- Training labels come from Google Open Buildings, which misses some construction, so model precision
+  is probably underestimated. Calibrated scores are still optimistic at the high end.
+- Rule search covers the CRZ Notification 2019 and its annexures; office memoranda are searchable but
+  not used by default. It finds and cites rules — it does not decide legality.
+- No land-record or owner data is used. The tool flags places, not people. A human reviews every case.
+
+## Status
+
+- Phase 0–2 done: satellite data, zones in PostGIS, change model, pilot detections in Supabase.
+- Phase 3 done: legal rule search with clause citations.
+- Next: Phase 4, LangGraph agents (triage → evidence → legal → draft → human approval).

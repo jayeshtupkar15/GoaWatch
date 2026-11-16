@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data and model artifacts (keep in Drive / Supabase Storage, not git)
+data/raw/
+data/tiles/
+*.tif
+*.tiff
+*.pt
+*.pth
+*.ckpt
+mlruns/
+wandb/
+
+# QGIS
+*.qgz~
+*.aux.xml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

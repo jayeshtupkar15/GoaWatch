@@ -1,0 +1,32 @@
+# Core / database
+python-dotenv
+supabase
+sqlalchemy
+psycopg2-binary
+geoalchemy2
+
+# Geospatial
+geopandas
+shapely
+rasterio
+
+# Phase 3: RAG
+pypdf
+fastembed                 # bge-base-en-v1.5 embeddings (768-d) via ONNX, no PyTorch needed
+onnxruntime==1.20.1       # newer builds need the 2024+ MSVC runtime and segfault on older Windows installs
+
+# Phase 4: agents
+langgraph
+langchain-core
+pydantic
+langfuse
+
+# Phase 6: API + app
+fastapi
+uvicorn[standard]
+streamlit
+folium
+streamlit-folium
+
+# Dev
+pytest

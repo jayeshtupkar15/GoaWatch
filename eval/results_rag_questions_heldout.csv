@@ -1,0 +1,3 @@
+strategy,mode,sources,recall@1,recall@5,MRR@5,missed_ids
+clause,vector,law only,0.5333333333333333,0.7333333333333333,0.6222222222222222,"[101, 109, 111, 112]"
+clause,vector+rerank,law only,0.6,0.8,0.6777777777777777,"[101, 109, 111]"
