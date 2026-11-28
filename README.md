@@ -1,5 +1,7 @@
 # GoaWatch
 
+[![tests](https://github.com/jayeshtupkar15/GoaWatch/actions/workflows/ci.yml/badge.svg)](https://github.com/jayeshtupkar15/GoaWatch/actions/workflows/ci.yml)
+
 An agentic AI system that flags **potential** coastal and land-use changes in Goa from free satellite images, checks them against protected zones, and drafts complaints for a human to review.
 
 > **Golden rule:** GoaWatch never says "illegal". It says "potential change for review". A human always decides.
@@ -76,7 +78,8 @@ python -m agents.run list                    # detected changes and their zones
 python -m agents.run case 46                 # triage -> evidence -> legal -> draft, then pauses
 python -m agents.run pending                 # drafts waiting for a human
 python -m agents.run decide 46 approved      # or: rejected | edited --whatsapp "..." --letter-file x.txt
-python -m pytest tests -q                    # offline tests (guardrails, chunker, agent rules)
+python -m pytest tests -q                    # offline tests (guardrails, chunker, agent rules, eval scoring)
+python eval/run_eval.py                      # full evaluation -> eval/RESULTS.md (dry run: writes nothing to the queue)
 ```
 
 Nothing is ever sent. Approved drafts are only marked in Supabase; a person sends them.
@@ -135,6 +138,35 @@ WhatsApp ≤ 30 words, cite only clauses that were retrieved. One retry with fee
 template. Reviewer edits go through the same checks. No-Development-Zone clauses are filtered out for
 spots 200–500 m from the HTL.
 
+### Full evaluation (Phase 5)
+
+One script, `eval/run_eval.py`, scores every layer and logs to Supabase `eval_runs`. The agents run
+in dry-run mode, so evaluation never touches the review queue.
+
+| Layer | Measure | Result | Test set |
+|---|---|---|---|
+| Change model | pixel F1 / IoU | **0.276 / 0.160** (NDBI baseline 0.045 / 0.023) | Baga/Arpora test strip |
+| Change model | spot precision / recall, strict threshold | 0.37 / 0.16 | same |
+| RAG | recall@5 dev / held-out | 1.00 / **0.80** | 60 / 15 questions |
+| RAG | cited PDF page holds the text | 99.5% exact, 100% ±1 page | 375 top-5 hits |
+| Agents | correct outcome: draft / refuse / drop | 30 / 30 ¹ | 30 hand-labelled spots |
+| Agents | right rule category; citation precision | 15 / 15; 100%, 0 forbidden NDZ cites | 15 drafted cases |
+| Drafts | claims backed by evidence or a clause (LLM judge) | 89.4% → **98.9%** after fix ² | 188 / 88 claims |
+| Drafts | deterministic checks (area, coordinates, place, years, caveats, no stray numbers) | 15 / 15 | 15 drafts |
+| Drafts | hand check by a person | pending | `eval/hand_check_drafts.csv` |
+| System | seconds per drafted case (median / p90) | 5.1 / 5.5 s | laptop CPU + Gemini API |
+| System | cost per drafted case; per 100 km² | ₹0.21; ₹6.3 at paid list price (free tier: ₹0) | pilot belt, 51 km² |
+
+¹ Triage and refusals are rules, so this mainly confirms the code does what it says; the
+LLM-dependent parts are the rule choice and the drafts.
+² Judge = gemini-3.5-flash. Its free daily quota ran out on the last run, where flash-lite (the
+drafter's model family) scored 190 / 190 — likely lenient, so 98.9% is the number to quote.
+
+**What goes wrong, and why:** [docs/FAILURE_ANALYSIS.md](docs/FAILURE_ANALYSIS.md). The judge found
+the drafts calling every spot "new construction" (fixed). The model also flags tiny 1–3 pixel spots,
+roof changes in dense villages, and sand and surf at the shoreline. Plain-language legal questions
+miss rules unless they are rewritten with zone vocabulary.
+
 ## Limitations and ethics
 
 - Sentinel-2 pixels are 10 m, so small extensions and extra floors are missed.
@@ -151,4 +183,6 @@ spots 200–500 m from the HTL.
 - Phase 0–2 done: satellite data, zones in PostGIS, change model, pilot detections in Supabase.
 - Phase 3 done: legal rule search with clause citations.
 - Phase 4 done: LangGraph agents with human approval, guardrails and checkpoints.
-- Next: Phase 5, end-to-end evaluation, failure analysis, CI.
+- Phase 5 done: one-command evaluation of every layer, failure analysis, GitHub Actions (tests on
+  every push; full evaluation when agent/RAG code changes; Supabase keep-alive).
+- Next: Phase 6, FastAPI + Streamlit map app, Docker, free hosting.

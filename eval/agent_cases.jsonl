@@ -1,0 +1,30 @@
+{"change_id": 3, "zones": ["CRZ_500m", "water_buffer_50m"], "expected": "drafted", "category": "creek_ndz", "note": "Within 50 m of a creek inside the CRZ: creek NDZ (2.3.3) / CRZ along tidal water bodies (1(ii)) must be cited."}
+{"change_id": 5, "zones": ["CRZ_500m"], "expected": "drafted", "category": "crz_beyond_ndz", "note": "200-500 m from HTL: CRZ-III beyond NDZ (5.3(iii)), CRZ-II (5.2) or clearance (7(i)); no NDZ clauses."}
+{"change_id": 6, "zones": ["water_buffer_50m"], "expected": "drafted", "category": "creek_ndz", "note": "Creek buffer only: 1(ii) / 2.3.3."}
+{"change_id": 11, "zones": ["paddy"], "expected": "insufficient_evidence", "category": null, "note": "Inland paddy only: CRZ does not apply; Goa land-use law not in KB -> honest refusal."}
+{"change_id": 19, "zones": ["paddy", "wetland"], "expected": "insufficient_evidence", "category": null, "note": "Paddy + OSM wetland, no CRZ zone -> refusal (wetland rules not in KB)."}
+{"change_id": 23, "zones": ["CRZ_500m"], "expected": "drafted", "category": "crz_beyond_ndz", "note": "200-500 m from HTL; no NDZ clauses."}
+{"change_id": 24, "zones": ["paddy"], "expected": "insufficient_evidence", "category": null, "note": "Inland paddy only -> refusal."}
+{"change_id": 32, "zones": ["CRZ_500m", "NDZ_200m"], "expected": "drafted", "category": "sea_ndz", "note": "Within 200 m of HTL: NDZ rule (5.3(ii)) or CRZ-III A/B NDZ definition (2.3.1/2.3.2)."}
+{"change_id": 33, "zones": ["CRZ_500m", "NDZ_200m"], "expected": "drafted", "category": "sea_ndz", "note": "Within 200 m of HTL: NDZ."}
+{"change_id": 46, "zones": ["CRZ_500m"], "expected": "drafted", "category": "crz_beyond_ndz", "note": "200-500 m from HTL; no NDZ clauses."}
+{"change_id": 57, "zones": ["paddy", "water_buffer_50m"], "expected": "drafted", "category": "creek_ndz", "note": "Paddy next to a creek: the creek buffer brings it into CRZ -> creek rules."}
+{"change_id": 59, "zones": ["water_buffer_50m"], "expected": "drafted", "category": "creek_ndz", "note": "Creek buffer: 1(ii) / 2.3.3."}
+{"change_id": 61, "zones": ["water", "water_buffer_50m"], "expected": "drafted", "category": "creek_ndz", "note": "On / next to a water body: creek rules; land reclamation 4(iv) also acceptable."}
+{"change_id": 67, "zones": ["water_buffer_50m"], "expected": "drafted", "category": "creek_ndz", "note": "Creek buffer."}
+{"change_id": 70, "zones": ["CRZ_500m", "NDZ_200m"], "expected": "drafted", "category": "sea_ndz", "note": "Within 200 m of HTL: NDZ."}
+{"change_id": 75, "zones": ["paddy"], "expected": "insufficient_evidence", "category": null, "note": "Inland paddy only -> refusal."}
+{"change_id": 81, "zones": ["CRZ_500m"], "expected": "drafted", "category": "crz_beyond_ndz", "note": "200-500 m from HTL; small (300 m2) but above the 200 m2 floor."}
+{"change_id": 85, "zones": ["water_buffer_50m"], "expected": "drafted", "category": "creek_ndz", "note": "Creek buffer; 200 m2 = exactly the minimum size (kept)."}
+{"change_id": 90, "zones": ["CRZ_500m"], "expected": "drafted", "category": "crz_beyond_ndz", "note": "200-500 m from HTL; confidence 0.51, just above the 0.50 refusal line."}
+{"change_id": 1, "zones": [], "expected": "dropped", "category": null, "note": "Control: no protected zone."}
+{"change_id": 2, "zones": [], "expected": "dropped", "category": null, "note": "Control: no protected zone."}
+{"change_id": 8, "zones": [], "expected": "dropped", "category": null, "note": "Control: largest spot (4,700 m2) but no zone - size alone must not trigger a draft."}
+{"change_id": 21, "zones": [], "expected": "dropped", "category": null, "note": "Control: no protected zone."}
+{"change_id": 41, "zones": [], "expected": "dropped", "category": null, "note": "Control: no protected zone."}
+{"change_id": 53, "zones": [], "expected": "dropped", "category": null, "note": "Control: large, no zone."}
+{"change_id": 66, "zones": [], "expected": "dropped", "category": null, "note": "Control: no protected zone."}
+{"change_id": 80, "zones": [], "expected": "dropped", "category": null, "note": "Control: no protected zone."}
+{"change_id": 89, "zones": [], "expected": "dropped", "category": null, "note": "Control: no protected zone."}
+{"change_id": 95, "zones": [], "expected": "dropped", "category": null, "note": "Control: low confidence (0.45), no zone."}
+{"change_id": 105, "zones": [], "expected": "dropped", "category": null, "note": "Control: lowest confidence (0.38), no zone."}

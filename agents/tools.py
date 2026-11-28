@@ -16,6 +16,7 @@ from rag.db import connect
 from rag.retrieve import search
 
 SUPABASE_URL = os.getenv('SUPABASE_URL', '').rstrip('/')
+DRY_RUN = False   # True = reads still hit Supabase, writes are skipped (used by eval/run_eval.py)
 _conn = None
 
 
@@ -35,6 +36,8 @@ def query(sql, args=()):
 
 
 def execute(sql, args=()):
+    if DRY_RUN:
+        return -1 if 'returning' in sql.lower() else None
     with db().cursor() as cur:
         cur.execute(sql, args)
         return cur.fetchone()[0] if cur.description else None

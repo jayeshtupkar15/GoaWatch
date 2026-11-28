@@ -99,3 +99,27 @@
   change 'approved', second decision blocked. Gap found: reviewer edits skipped guardrails -> now
   checked (an edit with "illegal" + an unretrieved clause was refused). #46 reset to pending.
 - 14 offline tests pass. Phase 4 done.
+
+## 2026-11-28 — Phase 5: evaluation
+- eval/run_eval.py: model (Colab numbers, eval/model_metrics.json), RAG (dev + held-out, page-citation
+  check against the PDF), agents (30 labelled spots: 19 zone hits + 11 no-zone controls,
+  eval/agent_cases.jsonl), drafts (deterministic fact checks + LLM judge + hand sheet), system (s, tokens,
+  Rs). Agents run with tools.DRY_RUN + MemorySaver -> review queue untouched (verified).
+  Scoring in eval/scoring.py, written independently of graph.py; main-Notification clauses only
+  (1(ii), 7(i) repeat in annexures).
+- Run 1: agents 30/30 outcome, rule category 15/15, citation precision 1.0, 0 forbidden NDZ cites.
+  RAG page citations 99.5% exact (375 hits). Judge (gemini-3.5-flash): 168/188 claims supported (89.4%),
+  0/15 drafts clean. 15 of 20 unsupported = "new construction" — my draft.md told it to say that.
+  Fix: "potential change" wording + facts line on what the model can't see + OVERCLAIM guardrail
+  (model text only; reviewer edits exempt).
+- Run 2: judge 87/88 (98.9%), 8 drafts — flash free-tier daily quota (429) after ~23 calls.
+  Letters #3/#33 lost coordinates: model put them in a duplicate "Subject:" line that the clean-up
+  removed. Fix: check the cleaned letter; missing coordinates -> retry. Verified 15/15 fact checks.
+- Run 3 (logged): judge fell back to flash-lite (same family as drafter): 190/190 — reported as lenient.
+  System: 5.1 s median per drafted case, ~2,500 in / 670 out tokens, Rs 0.21/case and Rs 6.3/100 km²
+  at paid list price ($0.30/$2.50 per M, USD/INR 88); free tier = Rs 0.
+- Visual review of all 105 chips: of 19 zone hits, 5 look like real new structures, 7 ambiguous,
+  2 darker, 5 nothing visible. 35/105 spots <= 3 px; 5 spots got darker; 8 at the AOI edge.
+  Write-up with images: docs/FAILURE_ANALYSIS.md, docs/failures/*.png.
+- CI: .github/workflows/ci.yml (pytest on every push, no secrets), eval.yml (full eval on agent/RAG/eval
+  changes + manual; needs SUPABASE_URL, SUPABASE_KEY, LLM_API_KEY secrets). 21 tests pass. Phase 5 done.

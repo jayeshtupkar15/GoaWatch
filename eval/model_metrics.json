@@ -1,0 +1,10 @@
+{
+  "_source": "Computed in Colab (colab/09_baseline_and_train.py, colab/10_calibrate_and_evaluate.py) on the held-out Baga/Arpora test strip; PyTorch does not run on the build laptop, so these are recorded here rather than recomputed. Labels: Google Open Buildings Temporal (weak).",
+  "test_area": "Baga/Arpora strip (26 tiles, 300 change px), never used for training or threshold choice",
+  "ndbi_baseline_pixel": {"precision": 0.025, "recall": 0.197, "f1": 0.045, "iou": 0.023},
+  "siamese_unet_pixel_best_f1": {"threshold": 0.90, "precision": 0.208, "recall": 0.410, "f1": 0.276, "iou": 0.160},
+  "siamese_unet_pixel_strict": {"threshold_calibrated": 0.34, "precision": 0.31, "recall": 0.27},
+  "siamese_unet_spot_strict": {"threshold_calibrated": 0.34, "min_pixels": 2, "flagged": 41, "correct": 15,
+                               "precision": 0.366, "true_spots": 133, "found": 21, "recall": 0.158},
+  "calibration_ece_test": {"raw": 0.0234, "platt": 0.0020}
+}

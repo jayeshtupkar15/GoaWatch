@@ -29,10 +29,12 @@ def _get_client():
     return _client
 
 
-def generate(prompt, schema, step, system=None, temperature=0.2, retries=3):
-    """Return (parsed pydantic object, usage record). Raises RuntimeError if every model fails."""
+def generate(prompt, schema, step, system=None, temperature=0.2, retries=3, models=None):
+    """Return (parsed pydantic object, usage record). Raises RuntimeError if every model fails.
+    `models` overrides LLM_MODEL (the eval judge uses a different, larger model)."""
     last = None
-    for model in MODELS:
+    models = models or MODELS
+    for model in models:
         for attempt in range(retries):
             t = time.time()
             try:
@@ -52,4 +54,4 @@ def generate(prompt, schema, step, system=None, temperature=0.2, retries=3):
                     time.sleep(3 * (attempt + 1))
                     continue
                 break
-    raise RuntimeError(f'LLM failed on {MODELS}: {str(last)[:300]}')
+    raise RuntimeError(f'LLM failed on {models}: {str(last)[:300]}')

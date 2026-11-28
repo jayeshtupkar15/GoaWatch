@@ -1,0 +1,48 @@
+# Full evaluation (RAG + agents + LLM judge) against Supabase and Gemini.
+# Runs when agent / retrieval / eval code changes on main, or by hand (Actions -> eval -> Run workflow).
+# Agents run in dry-run mode: Supabase is read, the review queue is never written.
+# Secrets: SUPABASE_DB_URL, SUPABASE_URL, SUPABASE_KEY, LLM_API_KEY.
+name: eval
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['agents/**', 'rag/**', 'eval/**', 'supabase/**']
+
+concurrency:
+  group: eval
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.fastembed_cache
+      HF_HUB_DISABLE_SYMLINKS_WARNING: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: .fastembed_cache
+          key: fastembed-bge-base-minilm-v1
+      - run: pip install numpy pandas pypdf pydantic python-dotenv psycopg2-binary fastembed onnxruntime==1.20.1 langgraph langgraph-checkpoint-sqlite google-genai
+      - run: python eval/run_eval.py --log-db
+      - run: cat eval/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: |
+            eval/RESULTS.md
+            eval/results_*.csv
+            eval/results_summary.json

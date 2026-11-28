@@ -98,7 +98,8 @@ def decide(graph, change_id, decision, whatsapp=None, letter_file=None):
             sys.exit('an edited decision needs --whatsapp and/or --letter-file')
         allowed = [r['clause'] for r in graph.get_state(cfg).values.get('rules') or []]
         issues = [f'{k}: {p}' for k, body in edits.items()
-                  for p in problems(body, allowed, MAX_WHATSAPP_WORDS if k == 'whatsapp' else None)]
+                  for p in problems(body, allowed, MAX_WHATSAPP_WORDS if k == 'whatsapp' else None,
+                                    model_text=False)]
         if issues:   # human edits follow the same golden rule as model drafts
             sys.exit('edit not saved — fix these first:\n- ' + '\n- '.join(issues))
     graph.update_state(cfg, {'decision': decision, 'edits': edits})

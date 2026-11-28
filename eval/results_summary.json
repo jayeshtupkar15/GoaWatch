@@ -1,0 +1,108 @@
+{
+  "run_at": "2026-11-28 17:19",
+  "git_sha": "f8b90b2+dirty",
+  "model": {
+    "_source": "Computed in Colab (colab/09_baseline_and_train.py, colab/10_calibrate_and_evaluate.py) on the held-out Baga/Arpora test strip; PyTorch does not run on the build laptop, so these are recorded here rather than recomputed. Labels: Google Open Buildings Temporal (weak).",
+    "test_area": "Baga/Arpora strip (26 tiles, 300 change px), never used for training or threshold choice",
+    "ndbi_baseline_pixel": {
+      "precision": 0.025,
+      "recall": 0.197,
+      "f1": 0.045,
+      "iou": 0.023
+    },
+    "siamese_unet_pixel_best_f1": {
+      "threshold": 0.9,
+      "precision": 0.208,
+      "recall": 0.41,
+      "f1": 0.276,
+      "iou": 0.16
+    },
+    "siamese_unet_pixel_strict": {
+      "threshold_calibrated": 0.34,
+      "precision": 0.31,
+      "recall": 0.27
+    },
+    "siamese_unet_spot_strict": {
+      "threshold_calibrated": 0.34,
+      "min_pixels": 2,
+      "flagged": 41,
+      "correct": 15,
+      "precision": 0.366,
+      "true_spots": 133,
+      "found": 21,
+      "recall": 0.158
+    },
+    "calibration_ece_test": {
+      "raw": 0.0234,
+      "platt": 0.002
+    }
+  },
+  "rag": {
+    "questions": {
+      "n": 60,
+      "recall@1": 0.867,
+      "recall@5": 1.0,
+      "MRR@5": 0.921,
+      "sec_per_query": 1.19
+    },
+    "questions_heldout": {
+      "n": 15,
+      "recall@1": 0.6,
+      "recall@5": 0.8,
+      "MRR@5": 0.678,
+      "sec_per_query": 1.36
+    },
+    "page_citation": {
+      "checked_hits": 375,
+      "exact_page": 0.995,
+      "within_1_page": 1.0
+    }
+  },
+  "agents": {
+    "cases": 30,
+    "outcome_accuracy": 1.0,
+    "drops_correct": "11/11",
+    "refusal_recall": 1.0,
+    "refusal_precision": 1.0,
+    "drafted": 15,
+    "rule_category_accuracy": 1.0,
+    "citation_precision": 1.0,
+    "forbidden_ndz_citations": 0,
+    "guardrails_first_or_second_try": 1.0,
+    "zone_labels_match_postgis": 1.0,
+    "llm_errors": 0
+  },
+  "drafts": {
+    "drafts": 15,
+    "fact_area": 1.0,
+    "fact_coordinates": 0.933,
+    "fact_years": 1.0,
+    "fact_place": 1.0,
+    "fact_map_link": 1.0,
+    "fact_caveats": 1.0,
+    "fact_no_unexpected_numbers": 1.0,
+    "fact_all": 0.933,
+    "judge_drafts": 15,
+    "judge_claims": 190,
+    "judge_models": {
+      "gemini-3.5-flash": 0,
+      "gemini-3.5-flash-lite": 15
+    },
+    "judge_claims_supported": 1.0,
+    "judge_drafts_fully_supported": 1.0,
+    "hand_checked": 0
+  },
+  "system": {
+    "sec_per_drafted_case_median": 5.1,
+    "sec_per_drafted_case_p90": 5.5,
+    "sec_per_dropped_case_median": 0.6,
+    "tokens_in_per_drafted_case": 2514,
+    "tokens_out_per_drafted_case": 670,
+    "usd_per_drafted_case": 0.00243,
+    "inr_per_drafted_case": 0.214,
+    "inr_pilot_total": 3.21,
+    "inr_per_100_km2": 6.27,
+    "fallback_model_used": 0,
+    "price_assumption": "paid list price {'gemini-3.5-flash-lite': (0.3, 2.5), 'gemini-3.5-flash': (1.5, 9.0)}, USD/INR 88.0; free tier actually used = Rs 0"
+  }
+}

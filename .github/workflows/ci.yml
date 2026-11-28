@@ -1,0 +1,20 @@
+# Offline tests on every push / pull request: guardrails, clause parser, agent rules, eval scoring.
+# No secrets, no database, no LLM - runs in about a minute.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install pytest numpy pypdf pydantic python-dotenv psycopg2-binary langgraph langgraph-checkpoint-sqlite
+      - run: python -m pytest tests -q

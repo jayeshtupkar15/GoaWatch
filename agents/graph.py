@@ -91,7 +91,8 @@ class CaseState(TypedDict, total=False):
     legal_summary: str
     outcome: str              # dropped | insufficient_evidence | drafted
     drafts: list
-    decision: str             # approved | edited | rejected (set by the reviewer)
+    draft_note: str           # set when drafts came from the safe template
+    decision: str            # approved | edited | rejected (set by the reviewer)
     edits: dict               # {'whatsapp': '...', 'letter': '...'} when decision == 'edited'
     usage: Annotated[list, operator.add]
 
@@ -127,6 +128,8 @@ def facts(state):
         f"- Model confidence (calibrated): {e['confidence']}",
         f"- Zones (approximate): {'; '.join(e['zones'])}",
         f"- Source: {e['source']}",
+        '- What was detected: the ground looks different between the two images. It may be a new roof '
+        'or structure, cleared or filled land, or a demolition - the model cannot tell which',
     ]
     if zones & CRZ_ZONES and not zones & NDZ_ZONES:
         lines.append('- NOT inside the approximate No Development Zone (it is 200–500 m from the HTL); '
@@ -229,12 +232,12 @@ def legal(state):
 def _template_drafts(state):
     e, r = state['evidence'], state['rules'][0]
     zone = e['zones'][0].replace('within ', '').replace('approx. ', '~')
-    wa = (f"Potential new construction for review {e['place'].replace(' (approx.)', '')}, {e['lat']}, {e['lon']}; "
+    wa = (f"Potential change for review {e['place'].replace(' (approx.)', '')}, {e['lat']}, {e['lon']}; "
           f"{e['period'][:4]}–{e['period'][-10:-6]}; ~{e['area_m2']} m²; {zone}; para {r['clause']}.")
     cites = '\n'.join(f"- {x['doc']}, para {x['clause']}" for x in state['rules'])
     letter = (f"Subject: Request for site verification: potential change {e['place']}\n\n"
               f"To,\nThe Member Secretary,\nGoa Coastal Zone Management Authority\n\nSir/Madam,\n\n"
-              f"Sentinel-2 satellite imagery (10 m) shows a potential new construction of about {e['area_m2']} m² "
+              f"Sentinel-2 satellite imagery (10 m) shows a potential land-use change of about {e['area_m2']} m² "
               f"at {e['lat']}, {e['lon']} ({e['place']}), {e['period_text']}. The site appears to lie "
               f"{'; '.join(e['zones'])}. Zone boundaries are approximate and the CRZ category is not confirmed.\n\n"
               f"The following provisions may be relevant:\n{cites}\n\n"
@@ -263,19 +266,22 @@ def draft(state):
             except RuntimeError as err:
                 usage.append({'step': 'draft', 'model': None, 'error': str(err)[:200]})
                 break
-            issues = (problems(out.whatsapp, allowed, MAX_WHATSAPP_WORDS)
-                      + problems(out.letter_subject + '\n' + out.letter_body, allowed))
+            # clean first, check what will actually be shown (a dropped "Subject:" line once took the
+            # coordinates with it)
+            body = '\n'.join(l for l in out.letter_body.strip().splitlines()
+                             if not l.strip().lower().startswith('subject:')).strip()   # no repeated subject
+            body = re.sub(r'\n\s*\n(\s*\n)+', '\n\n', body)                              # max one blank line
+            wa, letter = out.whatsapp.strip(), f'Subject: {out.letter_subject.strip()}\n\n{body}'
+            issues = (problems(wa, allowed, MAX_WHATSAPP_WORDS) + problems(letter, allowed)
+                      + [f'the {name} must include the coordinates exactly as given: {e["lat"]}, {e["lon"]}'
+                         for name, txt in (('whatsapp', wa), ('letter body', body))
+                         if not (str(e['lat']) in txt and str(e['lon']) in txt)])
             if not issues:
                 break
             feedback = 'Your previous draft had these problems. Fix all of them:\n- ' + '\n- '.join(issues)
         if issues:
             wa, letter = _template_drafts(state)
             note = f" Drafts from safe template (model output failed checks: {'; '.join(issues)[:200]})."
-        else:
-            body = '\n'.join(l for l in out.letter_body.strip().splitlines()
-                             if not l.strip().lower().startswith('subject:')).strip()   # no repeated subject
-            body = re.sub(r'\n\s*\n(\s*\n)+', '\n\n', body)                              # max one blank line
-            wa, letter = out.whatsapp.strip(), f'Subject: {out.letter_subject.strip()}\n\n{body}'
         drafts = [{'kind': 'whatsapp', 'lang': 'en', 'body': f"{wa} {e['map']}"},
                   {'kind': 'letter', 'lang': 'en', 'body': letter}]
         for lang in state.get('languages') or []:
@@ -298,7 +304,7 @@ def draft(state):
                   (note, tools.Json((state.get('usage') or []) + usage), state['case_id']))
     if state['outcome'] == 'drafted':
         tools.execute("update changes set status = 'drafted' where id = %s", (state['change_id'],))
-    return {'drafts': drafts, 'usage': usage}
+    return {'drafts': drafts, 'usage': usage, 'draft_note': note}
 
 
 def approve(state):

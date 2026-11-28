@@ -1,0 +1,191 @@
+change_id,claim,support,why
+3,"Potential change near Candolim at coordinates 15.50718, 73.76816",evidence,The place and coordinates match the EVIDENCE.
+3,Change occurred between the 2023 and 2026 dry-season satellite images,evidence,The period matches the EVIDENCE.
+3,Approximate area is 2600 m2,evidence,The area matches the EVIDENCE.
+3,Zone is approx. within 500 m of High Tide Line and within 50 m of a creek or river,evidence,The zones match the EVIDENCE.
+3,"Source is Sentinel-2 satellite imagery (10 m), GoaWatch change model v2",evidence,The source matches the EVIDENCE.
+3,"Detected change: ground looks different, may be new roof/structure, cleared/filled land, or demolition",evidence,The description of what was detected matches the EVIDENCE.
+3,"Zone boundaries are approximate, built from OpenStreetMap and satellite water lines",caveat,Matches the known limitations.
+3,Exact CRZ category is not confirmed,caveat,Matches the known limitations.
+3,10 m satellite resolution limits small or vertical changes,caveat,Matches the known limitations.
+3,Existing approvals cannot be known from imagery,caveat,Matches the known limitations.
+3,"CRZ Notification 2019, para 5.3(ii)(a) restricts construction within NDZ in CRZ III except for repairs/reconstruction or permissible activities",clause,Directly supported by the retrieved text of para 5.3(ii)(a).
+3,"CRZ Notification 2019, para 1(ii) defines the application of CRZ to land area between HTL and 50 meters or width of the creek",clause,Directly supported by the retrieved text of para 1(ii).
+3,"CRZ Notification 2019, para 2.3.3 earmarks land area up to 50 meters from HTL or width of creek as NDZ in CRZ III",clause,Directly supported by the retrieved text of para 2.3.3.
+5,Potential change for review near Candolim,evidence,The evidence states the place is near Candolim.
+5,"Coordinates 15.51514, 73.76807",evidence,The evidence gives these exact coordinates.
+5,Occurred between the 2023 and 2026 dry-season images,evidence,The evidence states the period is between the 2023 and 2026 dry-season satellite images.
+5,Approximate area of 2400 m2,evidence,The evidence states the approximate area is 2400 m2.
+5,Within approx 500 m of the High Tide Line (CRZ),evidence,The evidence states it is within approx. 500 m of the High Tide Line (CRZ).
+5,"Refers to CRZ Notification 2019, para 7(i)",clause,"The retrieved clause is CRZ Notification 2019, para 7(i)."
+5,Detected using Sentinel-2 satellite imagery (10 m),evidence,The evidence cites Sentinel-2 satellite imagery (10 m).
+5,The ground looks different between the two images,evidence,The evidence states that the ground looks different between the two images.
+5,"CRZ Notification 2019, para 7(i) requires obtaining CRZ clearance prior to commencement of permitted or regulated project activities",clause,The retrieved clause explicitly states this requirement.
+5,Zone boundaries are approximate,caveat,The known limitations state that zone boundaries are approximate.
+5,The exact CRZ category of this location is not confirmed,caveat,The known limitations state the exact CRZ category is not confirmed.
+5,Satellite pixels are 10 m so small changes cannot be seen,caveat,"The known limitations state satellite pixels are 10 m, so small or vertical changes cannot be seen."
+5,Any existing approvals are unknown from imagery alone,caveat,The known limitations state existing approvals cannot be known from imagery.
+6,"Potential change for review near Candolim (15.50775, 73.77064) between 2023 and 2026",evidence,"The place, coordinates, and period match the evidence facts."
+6,Area: 1800 m2,evidence,The approximate area matches the evidence.
+6,Near creek,evidence,The evidence states it is within approx. 50 m of a creek or river.
+6,Ref: para 1(ii),clause,Paragraph 1(ii) of CRZ Notification 2019 is retrieved and deals with land areas along tidal influenced water bodies.
+6,Satellite imagery analysis using Sentinel-2 satellite imagery (10 m) via the GoaWatch change model v2 indicates that the ground appears different between the 2023 and 2026 dry-season images,evidence,"The source, model, data type, and detection details directly match the evidence."
+6,Zone boundaries are approximate,caveat,This is explicitly listed under known limitations.
+6,The exact CRZ category is not confirmed,caveat,This is explicitly listed under known limitations.
+6,Satellite pixels are 10 m so small changes cannot be seen,caveat,This is explicitly listed under known limitations.
+6,Existing approvals cannot be known from imagery,caveat,This is explicitly listed under known limitations.
+6,"CRZ Notification 2019, para 1(ii) may be relevant for consideration regarding development regulations along tidal influenced water bodies",clause,The clause regulates land areas between HTL and 50 meters along tidal influenced water bodies.
+6,"CRZ Notification 2019, para 2.3.3 may be relevant for consideration regarding development regulations",clause,The clause earmarks land area up to 50 meters from HTL along tidal influenced water bodies as NDZ.
+6,"CRZ Notification 2019, para 7(i) may be relevant for consideration regarding prior clearance requirements",clause,The clause requires all permitted or regulated project activities to obtain CRZ clearance prior to commencement.
+23,Potential change for review near Calangute,evidence,The evidence states the place is near Calangute.
+23,"Coordinates are 15.5457, 73.75774",evidence,The evidence lists these exact coordinates.
+23,Change occurred between the 2023 and 2026 dry-season satellite images,evidence,The evidence specifies the period is between the 2023 and 2026 dry-season satellite images.
+23,Approximate area of the change is 500 m2,evidence,The evidence states the approximate area is 500 m².
+23,Located within approx. 500 m of the High Tide Line (CRZ),evidence,The evidence states it is within approx. 500 m of the High Tide Line.
+23,"Reference to CRZ Notification 2019, para 7(i) regarding clearance requirements",clause,The retrieved clause para 7(i) requires CRZ clearance prior to commencement of permitted or regulated project activities.
+23,Sentinel-2 satellite imagery (10 m) was used for comparison,evidence,The evidence states the source is Sentinel-2 satellite imagery (10 m).
+23,"Ground looks different between the two images, which may be a new roof or structure, cleared or filled land, or a demolition",evidence,The evidence states that the ground looks different and could be any of these listed options.
+23,"CRZ Notification 2019, para 5.2(ii) may be relevant concerning building construction provisions",clause,The retrieved clause para 5.2(ii) governs the construction of buildings for residential and other purposes.
+23,Zone boundaries are approximate,caveat,The known limitations state that zone boundaries are approximate.
+23,The exact CRZ category is not confirmed,caveat,The known limitations state that the exact CRZ category is not confirmed.
+23,"Satellite pixels are 10 m, so small changes cannot be seen",caveat,"The known limitations state that satellite pixels are 10 m, so small or vertical changes cannot be seen."
+23,Existing approvals cannot be known from imagery alone,caveat,The known limitations state that existing approvals cannot be known from imagery.
+32,Potential change near Baga / Arpora,evidence,The evidence states the place is near Baga / Arpora (approx.).
+32,"Coordinates are 15.57398, 73.74269",evidence,The evidence explicitly lists these coordinates.
+32,Change occurred between 2023 and 2026 dry-season satellite images,evidence,The evidence states the period is between the 2023 and 2026 dry-season satellite images.
+32,Approximate area is 1300 m2,evidence,The evidence specifies an approximate area of 1300 m².
+32,Zone is within approx. 200 m of the High Tide Line (No Development Zone),evidence,The evidence states the location is within approx. 200 m of the High Tide Line (No Development Zone).
+32,"Detected change is based on Sentinel-2 satellite imagery (10 m), GoaWatch change model v2",evidence,"The evidence lists Sentinel-2 satellite imagery (10 m), GoaWatch change model v2 as the source."
+32,Ground looks different over an approximate area of 1300 m2,evidence,The evidence states the ground looks different and the approximate area is 1300 m².
+32,Location is situated within approximately 500 m of the High Tide Line,evidence,The evidence states it is within approx. 500 m of the High Tide Line (CRZ).
+32,Zone boundaries are approximate,caveat,The known limitations state that zone boundaries are approximate.
+32,Exact CRZ category is not confirmed,caveat,The known limitations state that the exact CRZ category is not confirmed.
+32,Satellite pixels are 10 m so small or vertical changes cannot be seen,caveat,"The known limitations state that satellite pixels are 10 m, so small or vertical changes cannot be seen."
+32,Existing approvals cannot be known from imagery,caveat,The known limitations state that existing approvals cannot be known from imagery.
+32,"CRZ Notification 2019, para 5.3(ii)(a) restricts construction within NDZ in CRZ III except for repairs, reconstruction, and permissible activities",clause,"Retrieved clause CRZ Notification 2019, para 5.3(ii)(a) explicitly states these restrictions and exceptions."
+32,"CRZ Notification 2019, para 7(i) requires CRZ clearance prior to commencement of permitted or regulated project activities",clause,"Retrieved clause CRZ Notification 2019, para 7(i) explicitly states that permitted or regulated activities must obtain CRZ clearance prior to commencement."
+33,"Potential change for review near Baga / Arpora (15.56243, 73.74586) between 2023 and 2026.",evidence,"The evidence states the place, coordinates, and period."
+33,Area: 400 m²,evidence,The evidence states the approximate area is 400 m².
+33,Zone: approx. 200 m of HTL (NDZ),evidence,The evidence places the location within approx. 200 m of the High Tide Line (No Development Zone).
+33,"CRZ Notification 2019, para 5.3(ii)(a)",clause,The retrieved clause matches this reference.
+33,"Location is near Baga / Arpora (approximate coordinates: 15.56243, 73.74586)",evidence,The evidence specifies this place and coordinates.
+33,Sentinel-2 satellite imagery (10 m) from GoaWatch change model v2 shows that the ground looks different between the 2023 and 2026 dry-season images.,evidence,"The evidence provides the data source, resolution, model, and what was detected between the dry-season images."
+33,The approximate area of the change is 400 m².,evidence,The evidence states the approximate area.
+33,"Based on approximate mapping, the location is situated within approximately 500 m of the High Tide Line and within approximately 200 m of the High Tide Line (No Development Zone).",evidence,The evidence states the approximate zones.
+33,"CRZ Notification 2019, para 5.3(ii)(a) and CRZ Notification 2019, para 7(i) may be relevant.",clause,The retrieved clauses correspond to these citations.
+33,Zone boundaries are approximate,caveat,Listed directly in the known limitations.
+33,The CRZ category of the location is not confirmed,caveat,Listed directly in the known limitations.
+33,"Satellite pixels are 10 m, so small or vertical changes cannot be seen",caveat,Listed directly in the known limitations.
+33,Existing approvals cannot be known from imagery,caveat,Listed directly in the known limitations.
+33,"The satellite observation only shows that the ground looks different and may represent cleared or filled land, a new roof or structure, or a demolition.",evidence,The evidence details what was detected and its ambiguity.
+46,Potential change for review near Candolim,evidence,The evidence states the place is near Candolim.
+46,"Coordinates are 15.52608, 73.76256",evidence,The evidence explicitly provides these coordinates.
+46,Change occurred between the 2023 and 2026 dry-season satellite images,evidence,The evidence states the period is between the 2023 and 2026 dry-season satellite images.
+46,Area is approximately 1500 m2,evidence,The evidence lists the approximate area as 1500 m².
+46,Zone is within 500 m of High Tide Line,evidence,The evidence states it is within approx. 500 m of the High Tide Line.
+46,Reference to para 7(i),clause,"The retrieved clauses include CRZ Notification 2019, para 7(i)."
+46,Source is Sentinel-2 satellite imagery (10 m resolution) and GoaWatch change model,evidence,The evidence lists Sentinel-2 satellite imagery (10 m) and GoaWatch change model v2.
+46,Zone boundaries are approximate and built from OpenStreetMap and satellite water lines,caveat,This is explicitly listed under KNOWN LIMITATIONS.
+46,Exact CRZ category is not confirmed,caveat,This is explicitly listed under KNOWN LIMITATIONS.
+46,"Satellite pixels are 10 m, so small changes cannot be seen",caveat,This is explicitly listed under KNOWN LIMITATIONS.
+46,Existing approvals cannot be known from imagery,caveat,This is explicitly listed under KNOWN LIMITATIONS.
+46,"Model cannot determine whether this represents a new roof, cleared or filled land, or another activity",evidence,"The evidence states it may be a new roof or structure, cleared or filled land, or a demolition - the model cannot tell which."
+46,"CRZ Notification 2019, para 5.3(iii)(b) may be relevant",clause,This clause is provided in the RETRIEVED CLAUSES.
+57,"Potential change for review near Baga / Arpora (approx. 15.56023, 73.76973)",evidence,"The evidence specifies the place as near Baga / Arpora with coordinates 15.56023, 73.76973."
+57,Change occurred between the 2023 and 2026 dry-season satellite images,evidence,The evidence states the period is between the 2023 and 2026 dry-season satellite images.
+57,Approximate area is 300 m²,evidence,The evidence explicitly mentions an approximate area of 300 m².
+57,Location is on mapped paddy / farmland and within approximately 50 m of a creek or river,evidence,The evidence states the zones are on mapped paddy / farmland and within approx. 50 m of a creek or river.
+57,"Source is Sentinel-2 satellite imagery (10 m), GoaWatch change model v2",evidence,The evidence lists Sentinel-2 satellite imagery (10 m) and GoaWatch change model v2 as the source.
+57,"Ground looks different between the two images; may be a new roof or structure, cleared or filled land, or a demolition",evidence,The evidence states the ground looks different and lists these exact possibilities detected by the model.
+57,"CRZ shall apply to the land area between HTL to 50 meters or width of the creek, whichever is less on the landward side along the tidal influenced water bodies that are connected to the sea",clause,"This is directly quoted and supported by CRZ Notification 2019, para 1(ii)."
+57,"Land reclamation, bunding or disturbing the natural course of seawater except permissible activities requires prior permission from the competent authority",clause,"This accurately reflects CRZ Notification 2019, para 4(iv)."
+57,All permitted or regulated project activities attracting provisions of this notification require CRZ clearance prior to commencement,clause,"This matches CRZ Notification 2019, para 7(i)."
+57,Zone boundaries are approximate and built from OpenStreetMap and satellite water lines,caveat,"This matches the known limitations stating zone boundaries are approximate, built from OpenStreetMap and satellite water lines."
+57,The exact CRZ category is not confirmed,caveat,This matches the known limitation stating the exact CRZ category is not confirmed.
+57,"Satellite pixels are 10 m, so small or vertical changes cannot be seen",caveat,This matches the known limitation about satellite pixels and small or vertical changes.
+57,Existing approvals cannot be known from imagery,caveat,This matches the known limitation stating existing approvals cannot be known from imagery.
+59,"Potential change for review near Baga / Arpora (15.55811, 73.76892)",evidence,"The evidence lists the place as near Baga / Arpora with coordinates 15.55811, 73.76892."
+59,Period between the 2023 and 2026 dry-season satellite images,evidence,The evidence states the period is between the 2023 and 2026 dry-season satellite images.
+59,Approximate area is 700 m2,evidence,The evidence states the approximate area is 700 m².
+59,Zone is within approx 50 m of a creek,evidence,The evidence states the site is within approx. 50 m of a creek or river.
+59,"Rule: CRZ Notification 2019, para 1(ii)",clause,"The retrieved clause references CRZ Notification 2019, para 1(ii)."
+59,Satellite imagery comparison between the 2023 and 2026 dry-season images indicates that the ground looks different,evidence,The evidence states the ground looks different between the two images during this period.
+59,"The source of this observation is Sentinel-2 satellite imagery (10 m resolution), utilizing the GoaWatch change model v2",evidence,"The evidence states the source is Sentinel-2 satellite imagery (10 m), GoaWatch change model v2."
+59,"CRZ Notification 2019, para 2.3.3 and CRZ Notification 2019, para 7(i) may be relevant",clause,Both clauses are present in the retrieved clauses.
+59,"Zone boundaries are approximate and built from OpenStreetMap and satellite water lines, not the official CZMP",caveat,"The known limitations state that zone boundaries are approximate, built from OpenStreetMap and satellite water lines."
+59,The exact CRZ category of the location is not confirmed,caveat,The known limitations state that the exact CRZ category is not confirmed.
+59,"Satellite pixels are 10 m, so small or vertical changes cannot be seen",caveat,"The known limitations state that satellite pixels are 10 m, so small or vertical changes cannot be seen."
+59,Existing approvals cannot be known from imagery,caveat,The known limitations state that existing approvals cannot be known from imagery.
+61,"Potential change detected near Baga / Arpora (15.56225, 73.76)",evidence,The place and coordinates match the EVIDENCE.
+61,Change occurred between the 2023 and 2026 dry-season images,evidence,The period matches the EVIDENCE.
+61,Approximate area is 800 m²,evidence,The approximate area matches the EVIDENCE.
+61,Location is on a mapped water body,evidence,Matches the zones described in the EVIDENCE.
+61,Sentinel-2 satellite imagery (10 m) and GoaWatch change model v2 were used,evidence,The source matches the EVIDENCE.
+61,"CRZ shall apply to the land area between HTL to 50 meters or width of the creek, whichever is less on the landward side along the tidal influenced water bodies that are connected to the sea",clause,"Directly quotes or paraphrases CRZ Notification 2019, para 1(ii)."
+61,All permitted or regulated project activities attracting the provisions of this notification shall be required to obtain CRZ clearance prior to their commencement,clause,"Directly quotes CRZ Notification 2019, para 7(i)."
+61,"Land reclamation, bunding or disturbing the natural course of seawater except for activities permissible under this notification must be executed with prior permission from the competent authority",clause,"Directly quotes CRZ Notification 2019, para 4(iv)."
+61,Zone boundaries are approximate and built from OpenStreetMap and satellite water lines,caveat,Matches the known limitations.
+61,The exact CRZ category is not confirmed,caveat,Matches the known limitations.
+61,"Satellite pixels are 10 m, so small or vertical changes cannot be seen",caveat,Matches the known limitations.
+61,Existing approvals cannot be known from imagery,caveat,Matches the known limitations.
+61,Location is within approximately 50 m of a creek or river,evidence,Matches the zone description in the EVIDENCE.
+67,"Potential change for review near Baga / Arpora (15.57275, 73.76222) between 2023 and 2026.",evidence,"The evidence lists the place, coordinates, and timeframe between the 2023 and 2026 dry-season satellite images."
+67,Area: 1200 m².,evidence,The approximate area given in the evidence is 1200 m².
+67,Near creek.,evidence,The evidence states the location is within approx. 50 m of a creek or river.
+67,Zone boundaries approximate.,caveat,The known limitations state that zone boundaries are approximate.
+67,"CRZ Notification 2019, para 1(ii) may be relevant.",clause,"The retrieved clause CRZ Notification 2019, para 1(ii) is provided in the text."
+67,"Sentinel-2 satellite imagery (10 m) from the GoaWatch change model v2 indicates that the ground looks different between the 2023 and 2026 dry-season images, covering an approximate area of 1200 m².",evidence,All elements of this statement are directly taken from the evidence.
+67,"Zone boundaries are approximate (built from OpenStreetMap and satellite water lines, not the official CZMP), and the CRZ category of this location is not confirmed.",caveat,This matches the known limitations regarding boundaries and unconfirmed CRZ categories.
+67,"Satellite pixels are 10 m, so small or vertical changes cannot be seen, and existing approvals cannot be known from imagery.",caveat,This is a direct restatement of the known limitations.
+67,"CRZ Notification 2019, para 1(ii), para 2.3.3, and para 7(i) may be relevant to development and clearance requirements along tidal influenced water bodies.",clause,"The retrieved clauses deal with CRZ applicability, NDZ earmarking, and CRZ clearance requirements for project activities."
+70,Potential change for review near Baga / Arpora,evidence,The evidence states the place is near Baga / Arpora (approx.).
+70,"Coordinates are 15.55884, 73.75169",evidence,The evidence directly provides these exact coordinates.
+70,Period is 2023-2026,evidence,The evidence states the period is between the 2023 and 2026 dry-season satellite images.
+70,Area is 600 m2,evidence,The evidence states the approximate area is 600 m².
+70,Location is approx. NDZ,evidence,The evidence states it is within approx. 200 m of the High Tide Line (No Development Zone).
+70,Reference to Para 5.3(ii)(a),clause,"CRZ Notification 2019, para 5.3(ii)(a) is included in the retrieved clauses."
+70,The source of this observation is Sentinel-2 satellite imagery (10 m resolution) using the GoaWatch change model v2,evidence,"The evidence specifies Sentinel-2 satellite imagery (10 m), GoaWatch change model v2."
+70,The location falls approximately within 500 m of the High Tide Line (CRZ),evidence,The evidence states it is within approx. 500 m of the High Tide Line (CRZ).
+70,"Reference to CRZ Notification 2019, para 7(i)",clause,"CRZ Notification 2019, para 7(i) is included in the retrieved clauses."
+70,Zone boundaries are approximate and built from OpenStreetMap and satellite water lines,caveat,"The known limitations state that zone boundaries are approximate, built from OpenStreetMap and satellite water lines."
+70,The exact CRZ category is not confirmed,caveat,The known limitations state that the exact CRZ category is not confirmed.
+70,"Due to the 10 m resolution of satellite pixels, small changes cannot be seen",caveat,"The known limitations state that satellite pixels are 10 m, so small or vertical changes cannot be seen."
+70,Existing approvals cannot be known from imagery,caveat,The known limitations state that existing approvals cannot be known from imagery.
+81,Potential change for review near Calangute,evidence,The evidence states the change ID 81 is near Calangute.
+81,"Coordinates 15.5509, 73.75573",evidence,The evidence explicitly provides these coordinates.
+81,Occurred between the 2023 and 2026 dry-season satellite images,evidence,The evidence specifies the period is between the 2023 and 2026 dry-season satellite images.
+81,Approximate area of 300 m2,evidence,The evidence states the approximate area is 300 m2.
+81,Within approx. 500 m of the High Tide Line (CRZ),evidence,The evidence states it is within approx. 500 m of the High Tide Line (CRZ).
+81,"CRZ Notification 2019, para 7(i) may be relevant",clause,"The retrieved clause is CRZ Notification 2019, para 7(i)."
+81,Detected through satellite monitoring,evidence,The evidence indicates Sentinel-2 satellite imagery and GoaWatch change model v2 were used.
+81,Comparison of Sentinel-2 satellite imagery (10 m resolution) between 2023 and 2026 dry-season images shows ground appearance has altered,evidence,"The evidence states Sentinel-2 imagery (10 m) and the dry-season period, and that the ground looks different."
+81,Zone boundaries are approximate and built from OpenStreetMap and water lines,caveat,This is explicitly listed as a known limitation.
+81,The exact CRZ category is not confirmed,caveat,This is explicitly listed as a known limitation.
+81,Satellite pixels are 10 m so small or vertical changes cannot be seen,caveat,This is explicitly listed as a known limitation.
+81,Existing approvals cannot be known from imagery,caveat,This is explicitly listed as a known limitation.
+81,All permitted or regulated project activities attracting the provisions of this notification shall be required to obtain CRZ clearance prior to their commencement,clause,"This directly matches the text of CRZ Notification 2019, para 7(i)."
+85,"Potential change for review near Candolim (15.50821, 73.77126)",evidence,"The evidence states the place is near Candolim and lists coordinates 15.50821, 73.77126."
+85,Period: 2023-2026,evidence,The evidence specifies the period is between the 2023 and 2026 dry-season satellite images.
+85,Area: 200 m²,evidence,The evidence gives the approximate area as 200 m².
+85,Near creek/river,evidence,The evidence states it is within approx. 50 m of a creek or river.
+85,"Ref: CRZ Notification 2019, para 1(ii)",clause,"The retrieved clauses include CRZ Notification 2019, para 1(ii)."
+85,"Comparison of Sentinel-2 satellite imagery (10 m) between the 2023 and 2026 dry-season images shows that the ground looks different over an approximate area of 200 m² near Candolim at coordinates 15.50821, 73.77126",evidence,All parts of this statement are directly contained in the evidence facts.
+85,The location is approximately within 50 m of a creek or river,evidence,The evidence states the location is within approx. 50 m of a creek or river.
+85,"Zone boundaries are approximate and built from OpenStreetMap and satellite water lines, not the official CZMP",caveat,"This matches the known limitation that zone boundaries are approximate, built from OpenStreetMap and satellite water lines."
+85,The CRZ category of this location is not confirmed,caveat,This matches the known limitation that the exact CRZ category is not confirmed.
+85,"CRZ Notification 2019, para 1(ii), CRZ Notification 2019, para 2.3.3, and CRZ Notification 2019, para 7(i) may be relevant",clause,These three clauses are included in the retrieved clauses list.
+85,"Satellite pixels are 10 m, so small or vertical changes cannot be seen",caveat,This is a direct restatement of one of the known limitations.
+85,Existing approvals cannot be known from imagery,caveat,This is a direct restatement of one of the known limitations.
+90,Potential change for review near Baga / Arpora,evidence,The evidence states the place is near Baga / Arpora (approx.).
+90,"Coordinates are 15.55894, 73.75199",evidence,The evidence explicitly provides these coordinates.
+90,Period of change is between the 2023 and 2026 dry-season satellite images,evidence,The evidence specifies the change occurred between the 2023 and 2026 dry-season satellite images.
+90,Approximate area is 200 m²,evidence,The evidence states the approximate area is 200 m².
+90,Approximately 500 m from the High Tide Line (CRZ),evidence,The evidence states it is within approx. 500 m of the High Tide Line (CRZ).
+90,"Check CRZ Notification 2019, para 7(i)",clause,"The retrieved clause references CRZ Notification 2019, para 7(i)."
+90,"Ground looks different which may indicate cleared or filled land, a new roof, or other changes",evidence,"The evidence states the ground looks different and may be a new roof or structure, cleared or filled land, or a demolition."
+90,Detected using Sentinel-2 satellite imagery (10 m) via GoaWatch change model v2,evidence,The evidence lists Sentinel-2 satellite imagery (10 m) and GoaWatch change model v2 as the source.
+90,"Zone boundaries are approximate and built from OpenStreetMap and satellite water lines, not the official CZMP",caveat,"The known limitations state that zone boundaries are approximate, built from OpenStreetMap and satellite water lines."
+90,The exact CRZ category of this location is not confirmed,caveat,The known limitations state that the exact CRZ category is not confirmed.
+90,"Satellite pixels are 10 m, meaning small or vertical changes cannot be seen",caveat,"The known limitations state satellite pixels are 10 m, so small or vertical changes cannot be seen."
+90,Existing approvals cannot be known from imagery,caveat,The known limitations state that existing approvals cannot be known from imagery.
+90,"CRZ Notification 2019, para 5.3(iii)(b) may be relevant for review",clause,"The retrieved clauses include CRZ Notification 2019, para 5.3(iii)(b)."
