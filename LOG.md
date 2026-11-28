@@ -72,3 +72,17 @@
   Misses (101 villa 100 m from HTL, 109 hotel w/o clearance, 111 extra floor < 200 m): no legal
   terms in the query. -> Phase 4 legal agent queries with zone-type vocabulary from PostGIS.
   Logged to eval_runs. Phase 3 done.
+
+## 2026-11-16/17 — Phase 4: LangGraph agents
+- Graph: triage (rules) -> evidence -> legal (retrieve + LLM picks only from retrieved) -> draft
+  (WhatsApp <= 30 words + GCZMA letter, guardrails, 1 retry, safe template) -> PAUSE -> approve.
+  Checkpoints in agents/checkpoints.sqlite (thread per change). Decisions written to drafts/cases/changes.
+- LLM: Gemini via google-genai. gemini-3.5-flash-lite (1.2 s) primary, gemini-3.5-flash fallback.
+  gemini-3.8-flash returned 503 (busy); gemini-2.5-flash rejected JSON schema on v1 API.
+- Legal queries built from PostGIS zone types (fix for the Phase 3 held-out misses).
+- Batch 1 (10 zone hits + 2 non-zone): 10 drafts, 2 correct drops, all paused, all guardrails passed.
+  ~2,100 tokens in / ~600 out per drafted case; 9–22 s typical, 70–210 s when flash-lite was busy.
+- Review of batch 1 found: (1) paddy-only cases cited CRZ 4(iv) — CRZ does not govern inland paddy;
+  (2) 200–500 m cases cited NDZ clause 5.3(ii)(a); (3) letters repeated the Subject line.
+  Fixes: paddy/wetland-only -> honest refusal (Goa land-use rules not in KB); "NOT in NDZ" fact
+  + code filter for NDZ clauses; strip repeated subject. 10 offline tests (guardrails, chunker) pass.

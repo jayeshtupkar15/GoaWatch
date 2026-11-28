@@ -17,9 +17,10 @@ onnxruntime==1.20.1       # newer builds need the 2024+ MSVC runtime and segfaul
 
 # Phase 4: agents
 langgraph
-langchain-core
+langgraph-checkpoint-sqlite   # per-case state, so a case can wait for human review
+google-genai                  # Gemini (LLM_API_KEY); models set by LLM_MODEL
 pydantic
-langfuse
+langfuse                      # optional tracing (weeks 7–8), needs LANGFUSE_* keys
 
 # Phase 6: API + app
 fastapi

@@ -32,3 +32,6 @@ wandb/
 Thumbs.db
 .vscode/
 .idea/
+
+# LangGraph local checkpoints
+agents/checkpoints.sqlite*
