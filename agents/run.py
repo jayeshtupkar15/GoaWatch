@@ -13,9 +13,8 @@ import argparse
 import sys
 import time
 
-from agents import tools
-from agents.graph import get_graph, thread
-from agents.guardrails import MAX_WHATSAPP_WORDS, problems
+from agents import service, tools
+from agents.graph import get_graph
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -34,17 +33,11 @@ def list_changes(n):
 
 
 def run_case(graph, change_id, languages=()):
-    cfg = thread(change_id)
-    try:
-        graph.checkpointer.delete_thread(cfg['configurable']['thread_id'])   # fresh run
-    except Exception:  # noqa: BLE001
-        pass
     t = time.time()
-    s = graph.invoke({'change_id': change_id, 'languages': list(languages), 'usage': []}, cfg)
+    s = service.run_case(graph, change_id, languages)
     secs = time.time() - t
-    paused = graph.get_state(cfg).next == ('approve',)
     print(f"\n=== change #{change_id} → case #{s.get('case_id')} | {s.get('outcome') or 'kept'} | "
-          f"{secs:.1f}s{' | WAITING FOR REVIEW' if paused else ''}")
+          f"{secs:.1f}s{' | WAITING FOR REVIEW' if s['waiting_for_review'] else ''}")
     print(f"triage: score {s.get('triage_score')} — {s.get('reason')}")
     for r in s.get('rules') or []:
         print(f"rule:   {r['cite']} — {r['reason']}")
@@ -85,26 +78,12 @@ def show(change_id):
 
 
 def decide(graph, change_id, decision, whatsapp=None, letter_file=None):
-    cfg = thread(change_id)
-    if graph.get_state(cfg).next != ('approve',):
-        sys.exit(f'change #{change_id} is not waiting for review (run "case {change_id}" first)')
-    edits = {}
-    if decision == 'edited':
-        if whatsapp:
-            edits['whatsapp'] = whatsapp
-        if letter_file:
-            edits['letter'] = open(letter_file, encoding='utf-8').read()
-        if not edits:
-            sys.exit('an edited decision needs --whatsapp and/or --letter-file')
-        allowed = [r['clause'] for r in graph.get_state(cfg).values.get('rules') or []]
-        issues = [f'{k}: {p}' for k, body in edits.items()
-                  for p in problems(body, allowed, MAX_WHATSAPP_WORDS if k == 'whatsapp' else None,
-                                    model_text=False)]
-        if issues:   # human edits follow the same golden rule as model drafts
-            sys.exit('edit not saved — fix these first:\n- ' + '\n- '.join(issues))
-    graph.update_state(cfg, {'decision': decision, 'edits': edits})
-    graph.invoke(None, cfg)
-    print(f'change #{change_id}: {decision}. Nothing has been sent — drafts are marked {decision} in Supabase.')
+    edits = {'whatsapp': whatsapp, 'letter': open(letter_file, encoding='utf-8').read() if letter_file else None}
+    try:
+        out = service.decide(graph, change_id, decision, edits)
+    except ValueError as e:
+        sys.exit(str(e))
+    print(f"change #{change_id}: {decision}. {out['note']}")
 
 
 def main():

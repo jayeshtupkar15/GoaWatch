@@ -15,6 +15,7 @@ State is checkpointed per change (thread "change-<id>") in agents/checkpoints.sq
 wait for review across restarts.
 """
 import operator
+import os
 import re
 import sqlite3
 from pathlib import Path
@@ -338,8 +339,35 @@ def build(checkpointer):
     return g.compile(checkpointer=checkpointer, interrupt_before=['approve'])   # human step
 
 
-def get_graph():
-    return build(SqliteSaver(sqlite3.connect(CHECKPOINT_DB, check_same_thread=False)))
+CHECKPOINT_TABLES = ('checkpoints', 'checkpoint_blobs', 'checkpoint_writes', 'checkpoint_migrations')
+
+
+def _postgres_saver():
+    """Checkpoints in Supabase Postgres, so a case paused on the laptop can be approved from the
+    hosted app (Streamlit Cloud's disk is wiped on restart)."""
+    from langgraph.checkpoint.postgres import PostgresSaver
+    from psycopg.conninfo import make_conninfo
+    from psycopg.rows import dict_row
+    from psycopg_pool import ConnectionPool
+
+    from rag.db import db_params
+    pool = ConnectionPool(make_conninfo(**db_params()), min_size=1, max_size=4, open=True,
+                          check=ConnectionPool.check_connection,
+                          kwargs={'autocommit': True, 'prepare_threshold': 0, 'row_factory': dict_row})
+    saver = PostgresSaver(pool)
+    saver.setup()                                            # idempotent migrations
+    with pool.connection() as conn:                          # not readable through the public Data API
+        for t in CHECKPOINT_TABLES:
+            conn.execute(f'alter table if exists public.{t} enable row level security')
+    return saver
+
+
+def get_graph(kind=None):
+    """kind = 'postgres' (default, durable) or 'sqlite' (offline / local only); env CHECKPOINTER."""
+    kind = (kind or os.getenv('CHECKPOINTER', 'postgres')).lower()
+    if kind == 'sqlite':
+        return build(SqliteSaver(sqlite3.connect(CHECKPOINT_DB, check_same_thread=False)))
+    return build(_postgres_saver())
 
 
 def thread(change_id):

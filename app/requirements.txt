@@ -1,0 +1,17 @@
+# Lean dependencies for the hosted app (Streamlit Community Cloud reads this file,
+# because it sits next to app/main.py). The full project uses ../requirements.txt.
+streamlit
+folium
+streamlit-folium
+python-dotenv
+psycopg2-binary
+psycopg[binary]
+psycopg-pool
+numpy
+fastembed
+onnxruntime==1.20.1
+langgraph
+langgraph-checkpoint-postgres
+langgraph-checkpoint-sqlite
+google-genai
+pydantic

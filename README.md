@@ -19,7 +19,8 @@ In March 2025 the Bombay High Court at Goa ordered satellite geo-mapping to curb
 ## What it does
 
 1. **See:** downloads Sentinel-2 images of the same place from different years (2019–2026).
-2. **Detect:** a Siamese U-Net marks spots where open land, paddy or sand became built-up.
+2. **Detect:** a Siamese U-Net marks spots where the ground changed (trained on new buildings; it can
+   also fire on new roofs, cleared land or demolition, see the failure analysis).
 3. **Check:** Supabase PostGIS tests whether each spot is inside an NDZ or near the HTL; an AI agent finds and cites the applicable rule.
 4. **Draft:** the agent writes a 30-word WhatsApp complaint and a formal letter. Nothing goes out until a human approves.
 
@@ -32,22 +33,22 @@ In March 2025 the Bombay High Court at Goa ordered satellite geo-mapping to curb
 | Satellite data + model | Google Earth Engine, Colab, PyTorch |
 | Database + storage | Supabase: Postgres, PostGIS, pgvector, Storage |
 | Legal RAG | `rag/` → `rule_chunks` + `match_rules()` |
-| Agents | LangGraph: triage → evidence → legal → draft → human approval |
-| API + app | FastAPI, Streamlit + folium, Docker |
-| Tracing | Langfuse |
+| Agents | LangGraph: triage → evidence → legal → draft → human approval; checkpoints in Postgres |
+| API + app | FastAPI (`api/`), Streamlit + folium (`app/`), hosted on Streamlit Community Cloud |
+| CI | GitHub Actions: tests on every push, full evaluation on agent/RAG changes, Supabase keep-alive |
 
 ## Repository layout
 
 ```
-notebooks/   Colab notebooks (Earth Engine, tiles, training, inference)
-cv/          model code shared by notebooks and pipeline
-supabase/    schema.sql
-rag/         ingest.py, retrieve.py
-agents/      tools.py, graph.py, prompts/
+colab/       numbered Colab scripts (Earth Engine, labels, dataset, training, calibration, inference)
+supabase/    schema.sql, rag.sql, agents.sql
+rag/         clause chunker, embeddings, ingest, retrieval
+agents/      tools, graph (LangGraph), guardrails, prompts, service layer, CLI
 api/         FastAPI app
-app/         Streamlit map + approval UI
-eval/        run_eval.py and test sets
-docs/        source documents, model card, data card, pilot report
+app/         Streamlit map + review UI
+eval/        run_eval.py, scoring, test sets, results
+docs/        source law, failure analysis
+tests/       offline tests (pytest)
 ```
 
 ## Setup
@@ -70,7 +71,7 @@ python -m rag.retrieve "Is new construction allowed in the No Development Zone o
 python eval/run_rag_eval.py     # retrieval evaluation
 ```
 
-Agents (needs `GEMINI_API_KEY` in `.env`):
+Agents (needs `LLM_API_KEY`, a Gemini key, in `.env`):
 
 ```bash
 python -m rag.setup_db supabase/agents.sql   # case/draft bookkeeping columns
@@ -83,6 +84,29 @@ python eval/run_eval.py                      # full evaluation -> eval/RESULTS.m
 ```
 
 Nothing is ever sent. Approved drafts are only marked in Supabase; a person sends them.
+
+### App and API
+
+```bash
+streamlit run app/main.py        # map + review app  -> http://localhost:8501
+uvicorn api.main:app --reload    # REST API          -> http://127.0.0.1:8000/docs
+```
+
+Anyone can browse spots, images, rules and drafts. Running the agents or approving / editing /
+rejecting needs `REVIEWER_PASSWORD` (app: sidebar; API: `X-Reviewer-Key` header). Paused cases are
+checkpointed in Supabase Postgres, so a case started on a laptop can be approved from a phone.
+
+| API endpoint | |
+|---|---|
+| `GET /changes`, `GET /zones` | spots and approximate zones as GeoJSON |
+| `GET /cases/{id}` | evidence, zones, cited rules, drafts, signed image links |
+| `POST /cases/{id}/run` | run the agents up to the review pause (reviewer key) |
+| `POST /cases/{id}/decision` | `approved` / `edited` / `rejected`; edits pass the same guardrails (reviewer key) |
+
+**Hosting (free, no Docker):** Streamlit Community Cloud → *Create app* → this repo, branch `main`,
+file `app/main.py`, Python 3.11 → *Advanced settings → Secrets*: paste `SUPABASE_URL`, `SUPABASE_KEY`,
+`SUPABASE_DB_URL`, `LLM_API_KEY`, `REVIEWER_PASSWORD` in TOML (`KEY = "value"`). It installs
+`app/requirements.txt`.
 
 ## Results
 
@@ -185,4 +209,6 @@ miss rules unless they are rewritten with zone vocabulary.
 - Phase 4 done: LangGraph agents with human approval, guardrails and checkpoints.
 - Phase 5 done: one-command evaluation of every layer, failure analysis, GitHub Actions (tests on
   every push; full evaluation when agent/RAG code changes; Supabase keep-alive).
-- Next: Phase 6, FastAPI + Streamlit map app, Docker, free hosting.
+- Phase 6: Streamlit review app + FastAPI built and tested; Postgres checkpoints. Hosting on
+  Streamlit Community Cloud in progress.
+- Next: Phase 7, pilot report, demo video, outreach.

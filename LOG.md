@@ -123,3 +123,20 @@
   Write-up with images: docs/FAILURE_ANALYSIS.md, docs/failures/*.png.
 - CI: .github/workflows/ci.yml (pytest on every push, no secrets), eval.yml (full eval on agent/RAG/eval
   changes + manual; needs SUPABASE_URL, SUPABASE_KEY, LLM_API_KEY secrets). 21 tests pass. Phase 5 done.
+
+## 2026-11-28 — Phase 6: app + API (no Docker)
+- No Docker on the laptop -> plain venv locally, Streamlit Community Cloud for hosting (deploys from
+  GitHub, reads app/requirements.txt), FastAPI run with uvicorn.
+- Checkpoints moved from agents/checkpoints.sqlite to Supabase Postgres (langgraph-checkpoint-postgres,
+  psycopg 3 pool): the cloud app's disk is wiped on restart, and now a case paused on the laptop can be
+  approved from a phone. RLS enabled on the 4 checkpoint tables. CHECKPOINTER=sqlite still works offline.
+- agents/service.py = one service layer for CLI, API and app (list / zones / case detail / run / decide /
+  stats). tools: reconnect once on a dropped idle connection.
+- api/main.py: GET /changes /zones /cases/{id} /stats; POST /cases/{id}/run and /decision behind
+  X-Reviewer-Key (REVIEWER_PASSWORD; off if unset). Tested: 401 wrong key, guardrail blocks "illegal"
+  edit, reject written to drafts/cases/changes, second decision blocked, re-run resets.
+- app/main.py: Esri satellite basemap, approximate zone layers, spots coloured by status, click ->
+  before/after chips, zones, cited rules, drafts; approve / edit / reject + re-run in reviewer mode.
+  AppTest: no exceptions.
+- Re-ran all 105 spots with the fixed wording into Postgres checkpoints: 15 drafted, 4 refused, 86 dropped.
+  #3 fell back to the safe template (WhatsApp 33 words twice) — guardrail working as designed.

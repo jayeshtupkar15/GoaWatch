@@ -16,15 +16,20 @@ load_dotenv(ROOT / '.env')
 _URL_RE = re.compile(r'^postgres(?:ql)?(?:\+\w+)?://([^:]+):(.*)@([^@/:]+):(\d+)/(\w+)')
 
 
-def connect():
+def db_params():
+    """Connection keywords parsed from SUPABASE_DB_URL (shared by psycopg2 and psycopg 3)."""
     url = os.getenv('SUPABASE_DB_URL', '').strip()
     m = _URL_RE.match(url)
     if not m:
         raise RuntimeError('SUPABASE_DB_URL in .env is missing or not in the form '
                            'postgresql://USER:PASSWORD@HOST:PORT/DBNAME')
     user, password, host, port, dbname = m.groups()
-    return psycopg2.connect(user=user, password=password, host=host, port=int(port),
-                            dbname=dbname, sslmode='require', connect_timeout=15)
+    return {'user': user, 'password': password, 'host': host, 'port': int(port), 'dbname': dbname,
+            'sslmode': 'require', 'connect_timeout': 15}
+
+
+def connect():
+    return psycopg2.connect(**db_params())
 
 
 def vec_literal(v) -> str:

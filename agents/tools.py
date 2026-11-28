@@ -10,6 +10,7 @@ import os
 import urllib.request
 from functools import lru_cache
 
+import psycopg2
 from psycopg2.extras import Json, RealDictCursor
 
 from rag.db import connect
@@ -29,18 +30,33 @@ def db():
     return _conn
 
 
+def _run(fn):
+    """Run fn(connection); reconnect once if the server dropped an idle connection (long-lived app)."""
+    global _conn
+    try:
+        return fn(db())
+    except (psycopg2.OperationalError, psycopg2.InterfaceError):
+        _conn = None
+        return fn(db())
+
+
 def query(sql, args=()):
-    with db().cursor(cursor_factory=RealDictCursor) as cur:
-        cur.execute(sql, args)
-        return [dict(r) for r in cur.fetchall()] if cur.description else []
+    def go(conn):
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute(sql, args)
+            return [dict(r) for r in cur.fetchall()] if cur.description else []
+    return _run(go)
 
 
 def execute(sql, args=()):
     if DRY_RUN:
         return -1 if 'returning' in sql.lower() else None
-    with db().cursor() as cur:
-        cur.execute(sql, args)
-        return cur.fetchone()[0] if cur.description else None
+
+    def go(conn):
+        with conn.cursor() as cur:
+            cur.execute(sql, args)
+            return cur.fetchone()[0] if cur.description else None
+    return _run(go)
 
 
 def get_change(change_id):
