@@ -1,6 +1,9 @@
 # GoaWatch
 
 [![tests](https://github.com/jayeshtupkar15/GoaWatch/actions/workflows/ci.yml/badge.svg)](https://github.com/jayeshtupkar15/GoaWatch/actions/workflows/ci.yml)
+[![Open the app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://goawatch.streamlit.app)
+
+**Live app: https://goawatch.streamlit.app** (browse spots, images, rules and drafts; reviewing needs a password)
 
 An agentic AI system that flags **potential** coastal and land-use changes in Goa from free satellite images, checks them against protected zones, and drafts complaints for a human to review.
 
@@ -209,6 +212,6 @@ miss rules unless they are rewritten with zone vocabulary.
 - Phase 4 done: LangGraph agents with human approval, guardrails and checkpoints.
 - Phase 5 done: one-command evaluation of every layer, failure analysis, GitHub Actions (tests on
   every push; full evaluation when agent/RAG code changes; Supabase keep-alive).
-- Phase 6: Streamlit review app + FastAPI built and tested; Postgres checkpoints. Hosting on
-  Streamlit Community Cloud in progress.
+- Phase 6 done: Streamlit review app + FastAPI; Postgres checkpoints; live at
+  https://goawatch.streamlit.app.
 - Next: Phase 7, pilot report, demo video, outreach.

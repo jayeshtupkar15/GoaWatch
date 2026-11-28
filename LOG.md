@@ -140,3 +140,6 @@
   AppTest: no exceptions.
 - Re-ran all 105 spots with the fixed wording into Postgres checkpoints: 15 drafted, 4 refused, 86 dropped.
   #3 fell back to the safe template (WhatsApp 33 words twice) — guardrail working as designed.
+- Deployed: https://goawatch.streamlit.app (Streamlit Community Cloud, Python 3.11, app/requirements.txt,
+  secrets in TOML). Git history scanned first: no keys ever committed. Gotcha: secrets box rejects
+  curly quotes - type plain quotes. Phase 6 done.
