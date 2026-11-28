@@ -1,0 +1,31 @@
+# Supabase free projects pause after ~7 days without database activity.
+# This runs one tiny read every 3 days so the pilot stays online.
+# Needs repo secret SUPABASE_DB_URL (Settings -> Secrets and variables -> Actions).
+name: supabase-keepalive
+
+on:
+  schedule:
+    - cron: '17 3 */3 * *'   # 03:17 UTC every 3rd day
+  workflow_dispatch: {}      # manual "Run workflow" button
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install psycopg2-binary python-dotenv
+      - name: Ping database
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          python -c "
+          from rag.db import connect
+          c = connect(); cur = c.cursor()
+          cur.execute('select count(*) from changes')
+          print('changes rows:', cur.fetchone()[0])
+          c.close()
+          "

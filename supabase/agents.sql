@@ -11,5 +11,9 @@ alter table cases add column if not exists updated_at timestamptz default now();
 alter table drafts add column if not exists created_at timestamptz default now();
 alter table drafts add column if not exists original_body text;     -- model text, kept if a reviewer edits
 
+-- 'refusal' = the honest "not enough evidence / outside the KB" note the reviewer sees instead of a draft
+alter table drafts drop constraint if exists drafts_kind_check;
+alter table drafts add constraint drafts_kind_check check (kind in ('whatsapp', 'letter', 'refusal'));
+
 create index if not exists cases_change_idx on cases (change_id);
 create index if not exists drafts_case_idx on drafts (case_id);

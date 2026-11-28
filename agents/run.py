@@ -15,6 +15,7 @@ import time
 
 from agents import tools
 from agents.graph import get_graph, thread
+from agents.guardrails import MAX_WHATSAPP_WORDS, problems
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -95,6 +96,11 @@ def decide(graph, change_id, decision, whatsapp=None, letter_file=None):
             edits['letter'] = open(letter_file, encoding='utf-8').read()
         if not edits:
             sys.exit('an edited decision needs --whatsapp and/or --letter-file')
+        allowed = [r['clause'] for r in graph.get_state(cfg).values.get('rules') or []]
+        issues = [f'{k}: {p}' for k, body in edits.items()
+                  for p in problems(body, allowed, MAX_WHATSAPP_WORDS if k == 'whatsapp' else None)]
+        if issues:   # human edits follow the same golden rule as model drafts
+            sys.exit('edit not saved — fix these first:\n- ' + '\n- '.join(issues))
     graph.update_state(cfg, {'decision': decision, 'edits': edits})
     graph.invoke(None, cfg)
     print(f'change #{change_id}: {decision}. Nothing has been sent — drafts are marked {decision} in Supabase.')

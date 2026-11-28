@@ -86,3 +86,16 @@
   (2) 200–500 m cases cited NDZ clause 5.3(ii)(a); (3) letters repeated the Subject line.
   Fixes: paddy/wetland-only -> honest refusal (Goa land-use rules not in KB); "NOT in NDZ" fact
   + code filter for NDZ clauses; strip repeated subject. 10 offline tests (guardrails, chunker) pass.
+
+## 2026-11-28 — Phase 4 finished
+- Supabase free project had paused after ~11 days idle (DNS + pooler "tenant not found"). Restored;
+  pooler came back ~3 min after the API. Added .github/workflows/keepalive.yml (query every 3 days).
+- Re-run crashed on first refusal: drafts.kind check only allowed whatsapp/letter -> added 'refusal'.
+- Batch 2 (same 12 spots): 7 drafted, 3 refusals (#11, #19, #24 paddy/wetland only), 2 dropped.
+  All three batch-1 issues fixed: no CRZ citations on paddy; 200–500 m cases (#5, #23, #46) cite
+  5.3(iii)(b) / 5.2(ii) / 7(i), no NDZ clauses; creek cases (#3, #6) keep 2.3.3 (creek NDZ, correct);
+  one Subject line, blank lines collapsed. ~8 s/case, ~2,300 in / 620 out tokens.
+- Human step tested on #46: edited WhatsApp saved, original kept in original_body, case 'edited',
+  change 'approved', second decision blocked. Gap found: reviewer edits skipped guardrails -> now
+  checked (an edit with "illegal" + an unretrieved clause was refused). #46 reset to pending.
+- 14 offline tests pass. Phase 4 done.

@@ -53,7 +53,7 @@ create table if not exists cases (
 create table if not exists drafts (
   id bigserial primary key,
   case_id bigint references cases(id) on delete cascade,
-  kind text check (kind in ('whatsapp', 'letter')),
+  kind text check (kind in ('whatsapp', 'letter', 'refusal')),
   lang text default 'en',
   body text,
   decision text check (decision in ('approved', 'edited', 'rejected')),

@@ -15,6 +15,7 @@ State is checkpointed per change (thread "change-<id>") in agents/checkpoints.sq
 wait for review across restarts.
 """
 import operator
+import re
 import sqlite3
 from pathlib import Path
 from typing import Annotated, TypedDict
@@ -273,6 +274,7 @@ def draft(state):
         else:
             body = '\n'.join(l for l in out.letter_body.strip().splitlines()
                              if not l.strip().lower().startswith('subject:')).strip()   # no repeated subject
+            body = re.sub(r'\n\s*\n(\s*\n)+', '\n\n', body)                              # max one blank line
             wa, letter = out.whatsapp.strip(), f'Subject: {out.letter_subject.strip()}\n\n{body}'
         drafts = [{'kind': 'whatsapp', 'lang': 'en', 'body': f"{wa} {e['map']}"},
                   {'kind': 'letter', 'lang': 'en', 'body': letter}]

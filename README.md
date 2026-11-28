@@ -68,6 +68,19 @@ python -m rag.retrieve "Is new construction allowed in the No Development Zone o
 python eval/run_rag_eval.py     # retrieval evaluation
 ```
 
+Agents (needs `GEMINI_API_KEY` in `.env`):
+
+```bash
+python -m rag.setup_db supabase/agents.sql   # case/draft bookkeeping columns
+python -m agents.run list                    # detected changes and their zones
+python -m agents.run case 46                 # triage -> evidence -> legal -> draft, then pauses
+python -m agents.run pending                 # drafts waiting for a human
+python -m agents.run decide 46 approved      # or: rejected | edited --whatsapp "..." --letter-file x.txt
+python -m pytest tests -q                    # offline tests (guardrails, chunker, agent rules)
+```
+
+Nothing is ever sent. Approved drafts are only marked in Supabase; a person sends them.
+
 ## Results
 
 ### Change detection (Phase 2)
@@ -102,6 +115,26 @@ Source: CRZ Notification 2019 with amendments up to 24.11.2022. Retrieval is sco
   ("construction in the No Development Zone of CRZ-III"), not raw complaint text.
 - Every result carries its document, clause number and PDF page, e.g. *CRZ Notification 2019, 5.3(ii)(a) (PDF p.15)*.
 
+### Agents (Phase 4)
+
+LangGraph pipeline: **triage** (rules on zone hits, area, confidence) → **evidence** (location, dates,
+before/after chips) → **legal** (search with zone-type vocabulary; Gemini picks only from retrieved
+clauses) → **draft** (WhatsApp ≤ 30 words + letter to the GCZMA) → **pause for a human** → approve /
+edit / reject. Every state is checkpointed, so a case can be resumed days later.
+
+Batch of 12 pilot spots (10 zone hits + 2 controls):
+
+| Outcome | Count | Notes |
+|---|---|---|
+| Drafted, waiting for review | 7 | all passed guardrails first try; ~8–20 s, ~2,300 tokens in / 620 out |
+| Honest refusal | 3 | paddy/wetland only — Goa land-use law is not in the knowledge base yet |
+| Dropped by triage | 2 | outside all mapped zones, no LLM call |
+
+Guardrails (code, not prompts): no "illegal / unauthorised / violation"-type words, no personal names,
+WhatsApp ≤ 30 words, cite only clauses that were retrieved. One retry with feedback, then a safe
+template. Reviewer edits go through the same checks. No-Development-Zone clauses are filtered out for
+spots 200–500 m from the HTL.
+
 ## Limitations and ethics
 
 - Sentinel-2 pixels are 10 m, so small extensions and extra floors are missed.
@@ -117,4 +150,5 @@ Source: CRZ Notification 2019 with amendments up to 24.11.2022. Retrieval is sco
 
 - Phase 0–2 done: satellite data, zones in PostGIS, change model, pilot detections in Supabase.
 - Phase 3 done: legal rule search with clause citations.
-- Next: Phase 4, LangGraph agents (triage → evidence → legal → draft → human approval).
+- Phase 4 done: LangGraph agents with human approval, guardrails and checkpoints.
+- Next: Phase 5, end-to-end evaluation, failure analysis, CI.
